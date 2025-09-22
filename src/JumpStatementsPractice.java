@@ -1,0 +1,211 @@
+/**
+ * Hands-On Practice: Jump Statements (Break and Continue)
+ *
+ * LEARNING OBJECTIVES:
+ * 1. Understand break statement usage and behavior
+ * 2. Learn continue statement for skipping iterations
+ * 3. Practice controlling loop flow with jump statements
+ *
+ * INSTRUCTIONS:
+ * 1. Complete all TODO exercises below
+ * 2. Run the program to test your solutions
+ * 3. Observe how break and continue affect loop execution
+ */
+
+public class JumpStatementsPractice {
+    public static void main(String[] args) {
+        System.out.println("=== JUMP STATEMENTS EXERCISES ===\n");
+
+        // TODO 1: Break on Condition
+        System.out.println("TODO 1: Break when number equals 8");
+        for (int i = 1; i <= 20; i++) {
+            if (i == 8) break;
+            System.out.print(i + " ");
+        }
+        System.out.println("\n");
+
+        // TODO 2: Continue on Even Numbers
+        System.out.println("TODO 2: Skip even numbers (print only odd)");
+        for (int i = 1; i <= 10; i++) {
+            if (i % 2 == 0) continue;
+            System.out.print(i + " ");
+        }
+        System.out.println("\n");
+
+        // TODO 3: Find First Negative
+        System.out.println("TODO 3: Find first negative number");
+        int[] numbers = {5, 8, 12, -3, 7, -1, 9};
+        for (int n : numbers) {
+            if (n < 0) {
+                System.out.println("First negative: " + n);
+                break;
+            }
+        }
+        System.out.println();
+
+        // TODO 4: Skip Multiples of 3
+        System.out.println("TODO 4: Skip multiples of 3");
+        for (int i = 1; i <= 15; i++) {
+            if (i % 3 == 0) continue;
+            System.out.print(i + " ");
+        }
+        System.out.println("\n");
+
+        // TODO 5: Break on Target Sum
+        System.out.println("TODO 5: Add until sum >= 50");
+        int[] values = {10, 15, 8, 12, 20, 7, 5};
+        int sum = 0;
+        for (int v : values) {
+            sum += v;
+            if (sum >= 50) break;
+        }
+        System.out.println("Final sum: " + sum);
+        System.out.println();
+
+        // TODO 6: Continue on Vowels
+        System.out.println("TODO 6: Print only consonants from 'programming'");
+        String word = "programming";
+        for (int i = 0; i < word.length(); i++) {
+            char c = word.charAt(i);
+            if ("aeiou".indexOf(c) != -1) continue;
+            System.out.print(c);
+        }
+        System.out.println("\n");
+
+        // TODO 7: Nested Loop with Break
+        System.out.println("TODO 7: Find first pair where i*j > 15");
+        boolean found = false;
+        for (int i = 1; i <= 10 && !found; i++) {
+            for (int j = 1; j <= 10; j++) {
+                if (i * j > 15) {
+                    System.out.println("First pair: (" + i + ", " + j + ")");
+                    found = true;
+                    break;
+                }
+            }
+        }
+        System.out.println();
+
+        // TODO 8: Continue on Short Strings
+        System.out.println("TODO 8: Print only long strings (length >= 5)");
+        String[] words = {"Hi", "Hello", "Java", "Programming", "Code", "Loop"};
+        for (String w : words) {
+            if (w.length() < 5) continue;
+            System.out.print(w + " ");
+        }
+        System.out.println("\n");
+
+        // TODO 9: Break on Search Target
+        System.out.println("TODO 9: Search for 'Java' and break");
+        String[] languages = {"Python", "C++", "Java", "JavaScript", "Go"};
+        int index = -1;
+        for (int i = 0; i < languages.length; i++) {
+            if (languages[i].equals("Java")) {
+                index = i;
+                break;
+            }
+        }
+        if (index != -1) {
+            System.out.println("Found 'Java' at index: " + index);
+        }
+        System.out.println();
+
+        // TODO 10: Skip Zero Values
+        System.out.println("TODO 10: Calculate average (skip zeros)");
+        int[] scores = {85, 0, 92, 78, 0, 96, 87};
+        int total = 0;
+        int count = 0;
+        for (int s : scores) {
+            if (s == 0) continue;
+            total += s;
+            count++;
+        }
+        double average = (count > 0) ? (double) total / count : 0;
+        System.out.println("Average (excluding zeros): " + average);
+        System.out.println();
+
+        // TODO 11: Labeled Break
+        System.out.println("TODO 11: Labeled break example");
+        outerLoop:
+        for (int i = 1; i <= 3; i++) {
+            for (int j = 1; j <= 3; j++) {
+                System.out.println("i=" + i + ", j=" + j);
+                if (i == 2 && j == 2) {
+                    break outerLoop;
+                }
+            }
+        }
+        System.out.println();
+
+        // TODO 12: Continue with Condition
+        System.out.println("TODO 12: Skip numbers divisible by both 2 and 3");
+        for (int i = 1; i <= 20; i++) {
+            if (i % 2 == 0 && i % 3 == 0) continue;
+            System.out.print(i + " ");
+        }
+        System.out.println("\n");
+
+        // TODO 13: Early Termination
+        System.out.println("TODO 13: Process until 'quit' command");
+        String[] commands = {"start", "continue", "process", "quit", "end"};
+        for (String cmd : commands) {
+            if (cmd.equals("quit")) break;
+            System.out.println("Processing: " + cmd);
+        }
+        System.out.println();
+
+        // TODO 14: Complex Skip Logic
+        System.out.println("TODO 14: Complex skip and break logic");
+        for (int i = 1; i <= 30; i++) {
+            if (i % 5 == 0) continue;
+            if (i > 25) break;
+            System.out.print(i + " ");
+        }
+        System.out.println();
+    }
+}
+
+
+/**
+ * SYNTAX REMINDER:
+ * ===============
+ * break;      // Exit the current loop immediately
+ * continue;   // Skip rest of current iteration, go to next
+ *
+ * LABELED STATEMENTS:
+ * outerLoop: for (...) {
+ *     innerLoop: for (...) {
+ *         break outerLoop;    // breaks out of outer loop
+ *         continue outerLoop; // continues outer loop
+ *     }
+ * }
+ *
+ * BREAK STATEMENT:
+ * - Immediately exits the current loop
+ * - Control goes to first statement after loop
+ * - Works with for, while, do-while, and switch
+ * - In nested loops, breaks only the innermost loop
+ *
+ * CONTINUE STATEMENT:
+ * - Skips remaining code in current iteration
+ * - Goes directly to next iteration
+ * - In for loops, increment still executes
+ * - In while/do-while, goes back to condition check
+ *
+ * COMMON USE CASES:
+ * Break:
+ * - Early termination when target found
+ * - Exit on error conditions
+ * - Limit processing time/iterations
+ *
+ * Continue:
+ * - Skip invalid/unwanted data
+ * - Filter processing
+ * - Skip iterations based on conditions
+ *
+ * BEST PRACTICES:
+ * - Use sparingly for cleaner code
+ * - Consider refactoring complex break/continue logic
+ * - Document why early exit is necessary
+ * - Be careful with nested loops and labeled breaks
+ */
